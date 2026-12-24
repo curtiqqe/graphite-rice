@@ -1,0 +1,68 @@
+# FUTURISTIC MINIMALISM — Alacritty colours (graphite + silver)
+# Same palette as Kitty (~/.config/kitty/theme.conf) and Hyprland (palette.lua).
+
+[colors.primary]
+background = '#101317'
+foreground = '#e6eaef'
+
+[colors.cursor]
+text = '#101317'
+cursor = '#d5dde6'
+
+[colors.vi_mode_cursor]
+text = '#101317'
+cursor = '#c9d2dc'
+
+[colors.search.matches]
+foreground = '#101317'
+background = '#d6c59a'
+
+[colors.search.focused_match]
+foreground = '#101317'
+background = '#c9d2dc'
+
+[colors.footer_bar]
+foreground = '#8c96a3'
+background = '#1b1f25'
+
+[colors.hints.start]
+foreground = '#101317'
+background = '#d6c59a'
+
+[colors.hints.end]
+foreground = '#101317'
+background = '#8fa8c4'
+
+[colors.selection]
+text = '#f2f5f8'
+background = '#2a313b'
+
+[colors.normal]
+black = '#1b2027'
+red = '#c98d8d'
+green = '#9fbfa8'
+yellow = '#d6c59a'
+blue = '#8fa8c4'
+magenta = '#b3a3c6'
+cyan = '#8fb8c2'
+white = '#c9d1db'
+
+[colors.bright]
+black = '#5b6572'
+red = '#e0a3a3'
+green = '#b6d6bf'
+yellow = '#e8d8ae'
+blue = '#a8c0dc'
+magenta = '#c9badc'
+cyan = '#a9d2dc'
+white = '#f2f5f8'
+
+[colors.dim]
+black = '#15181d'
+red = '#8a6666'
+green = '#6f8676'
+yellow = '#948a6c'
+blue = '#65788c'
+magenta = '#7d728b'
+cyan = '#66828a'
+white = '#8c96a3'

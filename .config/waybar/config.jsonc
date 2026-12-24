@@ -1,0 +1,124 @@
+// FUTURISTIC MINIMALISM — Waybar (top bar only)
+// Palette: graphite #101317..#232830, silver #c9d2dc / #d5dde6, text #e6eaef
+{
+    "layer": "top",
+    "position": "top",
+    "height": 40,
+    "spacing": 3,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+
+    "modules-left": ["custom/deck", "hyprland/workspaces", "hyprland/language"],
+    "modules-center": ["clock", "clock#date"],
+    "modules-right": ["tray", "network", "pulseaudio", "pulseaudio#mic", "cpu", "memory", "custom/dunst"],
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 7,
+        "show-passive-items": true,
+        "reverse-direction": false
+    },
+
+    // Quick access to the Graphite Deck (QuickShell overlay).
+    "custom/deck": {
+        "exec": "/home/curtiq/.config/waybar/scripts/deck-trigger",
+        "interval": 3600,
+        "format": "{}",
+        "tooltip": false,
+        "on-click": "~/.local/bin/toggle-graphite-dashboard"
+    },
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "persistent-workspaces": { "*": 5 },
+        "all-outputs": false,
+        "sort-by": "id",
+        "tooltip": false
+    },
+
+    "hyprland/language": {
+        "format": "{}",
+        "format-en": "EN",
+        "format-ru": "RU",
+        "tooltip": false,
+        "on-click": "hyprctl switchxkblayout all next"
+    },
+
+    "clock": {
+        "format": "{:%H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    },
+
+    "clock#date": {
+        "format": "{:%a, %d %b}",
+        "tooltip-format": "{:%d %B %Y}"
+    },
+
+    "network": {
+        "format-wifi": "󰤨  {essid}",
+        "format-ethernet": "󰈀  {ifname}",
+        "format-linked": "󰈀  {ifname}",
+        "format-disconnected": "󰤭  offline",
+        "tooltip-format-wifi": "{essid} · {signalStrength}%",
+        "tooltip-format-ethernet": "{ifname} · {ipaddr}",
+        "tooltip-format-disconnected": "Нет подключения",
+        "on-click": "nm-connection-editor"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  muted",
+        "format-icons": {
+            "headphone": "󰋋",
+            "hands-free": "󰋎",
+            "headset": "󰋎",
+            "phone": "󰏲",
+            "portable": "󰄜",
+            "car": "󰄋",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "scroll-step": 5,
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "{desc}"
+    },
+
+    "pulseaudio#mic": {
+        "format": "{format_source}",
+        "format-source": "󰍬  {volume}%",
+        "format-source-muted": "󰍭  muted",
+        "tooltip-format": "{source_desc}",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "on-click-right": "pavucontrol"
+    },
+
+    "cpu": {
+        "interval": 3,
+        "format": "󰻠  {usage}%",
+        "tooltip": false,
+        "on-click": "kitty -e btop"
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "󰍛  {percentage}%",
+        "tooltip-format": "{used:0.1f} GiB / {total:0.1f} GiB",
+        "on-click": "kitty -e btop"
+    },
+
+    // Notification indicator (helper: ~/.local/bin/waybar-notifications -> dunstctl)
+    "custom/dunst": {
+        "exec": "~/.local/bin/waybar-notifications",
+        "return-type": "json",
+        "format": "{}",
+        "interval": 1,
+        "signal": 8,
+        "tooltip": false,
+        "on-click": "dunstctl close-all",
+        "on-click-right": "dunstctl history-pop"
+    }
+}

@@ -1,0 +1,160 @@
+/* FUTURISTIC MINIMALISM + GLASSMORPHISM — Waybar
+   Graphite glass pill, silver accents, thin border, no visual noise. */
+
+* {
+    font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: #e6eaef;
+}
+
+/* Floating glass surface */
+window#waybar > box {
+    background-color: rgba(16, 19, 23, 0.64);
+    border: 1px solid rgba(205, 216, 230, 0.14);
+    border-radius: 15px;
+    padding: 0 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+tooltip {
+    background-color: #15181d;
+    border: 1px solid rgba(205, 216, 230, 0.14);
+    border-radius: 10px;
+    color: #e6eaef;
+}
+tooltip label {
+    color: #e6eaef;
+    padding: 5px 7px;
+}
+
+.modules-left, .modules-center, .modules-right {
+    padding: 0 2px;
+}
+
+/* --- Workspaces --------------------------------------------------------- */
+#workspaces {
+    background: transparent;
+    padding: 2px 0;
+}
+#workspaces button {
+    padding: 2px 8px;
+    margin: 0 1px;
+    min-width: 18px;
+    border-radius: 10px;
+    background: transparent;
+    color: #6c7683;
+    font-weight: 500;
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+#workspaces button:hover {
+    background: rgba(201, 210, 220, 0.10);
+    color: #c9d2dc;
+}
+#workspaces button.occupied {
+    color: #a7b0bc;
+}
+#workspaces button.active {
+    background: #d5dde6;
+    color: #101317;
+    font-weight: 600;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+#workspaces button.urgent {
+    background: rgba(201, 141, 141, 0.22);
+    color: #e0a3a3;
+}
+
+/* --- Layout indicator --------------------------------------------------- */
+#language {
+    margin: 5px 2px 5px 8px;
+    padding: 1px 8px;
+    border-radius: 9px;
+    background: rgba(201, 210, 220, 0.08);
+    border: 1px solid rgba(205, 216, 230, 0.08);
+    color: #c9d2dc;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+}
+
+/* --- QuickShell deck trigger ------------------------------------------- */
+#custom-deck {
+    margin: 4px 6px 4px 0;
+    padding: 2px 8px;
+    min-width: 24px;
+    min-height: 20px;
+    border-radius: 10px;
+    background: rgba(201, 210, 220, 0.08);
+    border: 1px solid rgba(205, 216, 230, 0.10);
+    font-family: "UnifrakturCook";
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+#custom-deck:hover {
+    background: rgba(213, 221, 230, 0.16);
+    border-color: rgba(213, 221, 230, 0.28);
+}
+
+/* --- Clocks ------------------------------------------------------------- */
+#clock {
+    padding: 0 7px;
+    color: #e6eaef;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+#clock.date {
+    color: #8c96a3;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+/* --- Status modules ----------------------------------------------------- */
+#tray {
+    padding: 0 7px;
+    color: #c9d2dc;
+}
+
+#network, #pulseaudio, #cpu, #memory, #custom-dunst {
+    padding: 0 7px;
+    color: #c9d2dc;
+    transition: color 180ms ease;
+}
+#custom-dunst.empty {
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+#network {
+    color: #a7b0bc;
+}
+#network.disconnected, #pulseaudio.muted, #pulseaudio.source-muted {
+    color: #6c7683;
+}
+#cpu, #memory {
+    color: #a7b0bc;
+    font-size: 11.5px;
+}
+#custom-dunst {
+    color: #d5dde6;
+    padding-right: 7px;
+}
+#network:hover, #pulseaudio:hover, #cpu:hover, #memory:hover, #custom-dunst:hover {
+    color: #f2f5f8;
+}

@@ -1,0 +1,51 @@
+/* FUTURISTIC MINIMALISM — GTK4 / libadwaita palette overrides
+   Same graphite / silver values as ~/.config/gtk-3.0/gtk.css. */
+
+@define-color accent_color #d5dde6;
+@define-color accent_bg_color #c9d2dc;
+@define-color accent_fg_color #101317;
+
+@define-color window_bg_color #101317;
+@define-color window_fg_color #e6eaef;
+@define-color view_bg_color #0e1115;
+@define-color view_fg_color #e6eaef;
+@define-color headerbar_bg_color #14171c;
+@define-color headerbar_fg_color #e6eaef;
+@define-color headerbar_border_color #2a313b;
+@define-color headerbar_backdrop_color #101317;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+@define-color headerbar_darker_shade_color rgba(0, 0, 0, 0.5);
+
+@define-color sidebar_bg_color #0e1114;
+@define-color sidebar_fg_color #e6eaef;
+@define-color sidebar_backdrop_color #0c0f12;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.3);
+
+@define-color secondary_sidebar_bg_color #13161a;
+@define-color secondary_sidebar_fg_color #e6eaef;
+
+@define-color card_bg_color #1b1f25;
+@define-color card_fg_color #e6eaef;
+@define-color card_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color dialog_bg_color #15181d;
+@define-color dialog_fg_color #e6eaef;
+
+@define-color popover_bg_color #1b1f25;
+@define-color popover_fg_color #e6eaef;
+
+@define-color thumbnail_bg_color #1b1f25;
+@define-color thumbnail_fg_color #e6eaef;
+
+@define-color shade_color rgba(0, 0, 0, 0.36);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);
+
+@define-color theme_selected_bg_color #c9d2dc;
+@define-color theme_selected_fg_color #101317;
+
+tooltip {
+    background-color: #1b1f25;
+    color: #e6eaef;
+    border: 1px solid rgba(205, 216, 230, 0.14);
+    border-radius: 8px;
+}

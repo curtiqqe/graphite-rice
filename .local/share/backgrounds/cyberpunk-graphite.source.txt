@@ -1,0 +1,6 @@
+Wallpaper: cyberpunk-graphite.jpg (3840x2160, static)
+Source: Wallhaven #6k2ogx — https://wallhaven.cc/w/6k2ogx
+License: Wallhaven (source/artist credit as listed on the page)
+Processing: desaturated to a graphite/silver duotone with a cool tint, slight contrast curve and
+darkening for a calm desktop background. Original downloaded file is kept in the backup directory
+(see ~/.local/share/rice-backups/latest).
