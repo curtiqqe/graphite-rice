@@ -31,7 +31,7 @@ This repo contains the visual/theming configuration ("оформление") for
 ## Quick install
 
 ```sh
-git clone https://github.com/USER/graphite-rice.git
+git clone https://github.com/curtiqqe/graphite-rice.git
 cd graphite-rice
 ./install.sh
 ```
