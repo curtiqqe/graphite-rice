@@ -1,0 +1,57 @@
+#!/bin/sh
+# Toggle a temporary, reversible gaming profile for Graphite Rice.
+set -eu
+
+state_dir="${XDG_RUNTIME_DIR:-/tmp}/graphite-game-mode"
+mkdir -p "$state_dir"
+
+cleanup() {
+    rm -f "$state_dir/active" "$state_dir/mode"
+}
+
+status() {
+    if [ -f "$state_dir/active" ]; then
+        printf 'gaming (%s)\n' "$(cat "$state_dir/mode" 2>/dev/null || printf 'unknown')"
+    else
+        printf 'desktop\n'
+    fi
+}
+
+if [ "${1:-}" = "status" ]; then
+    status
+    exit 0
+fi
+
+if [ "${1:-}" = "off" ] || { [ -z "${1:-}" ] && [ -f "$state_dir/active" ]; }; then
+    rm -f "$state_dir/active" "$state_dir/mode"
+    hyprctl repl 'hl.config({ decoration = { blur = { enabled = true }, shadow = { enabled = true } }, animations = { enabled = true } }); return "ok"' >/dev/null 2>&1 || true
+    powerprofilesctl set balanced >/dev/null 2>&1 || true
+    # powerprofilesctl is the supported unprivileged interface; CPU scaling
+    # governor writes below are best-effort and skipped when not permitted.
+    dunstify -a "Graphite" -r 991 -t 2500 "Game mode off" "Balanced profile restored" 2>/dev/null || true
+    printf 'Game mode off: balanced profile restored.\n'
+    cleanup
+    exit 0
+fi
+
+if [ "${1:-}" = "on" ] || [ "${1:-}" = "" ]; then
+    [ -f "$state_dir/active" ] && { printf 'Game mode already enabled.\n'; exit 0; }
+    if command -v powerprofilesctl >/dev/null 2>&1; then
+        powerprofilesctl get > "$state_dir/previous-power-profile" 2>/dev/null || true
+        powerprofilesctl set performance >/dev/null 2>&1 || true
+    fi
+    for cpu in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do
+        if [ -w "$cpu" ]; then
+            printf 'performance' > "$cpu" 2>/dev/null || true
+        fi
+    done
+    hyprctl repl 'hl.config({ decoration = { blur = { enabled = false }, shadow = { enabled = false } }, animations = { enabled = false } }); return "ok"' >/dev/null 2>&1 || true
+    printf 'gaming' > "$state_dir/mode"
+    : > "$state_dir/active"
+    dunstify -a "Graphite" -r 991 -t 2500 "Game mode on" "Performance profile · desktop effects off" 2>/dev/null || true
+    printf 'Game mode on: performance profile, desktop effects off.\n'
+    exit 0
+fi
+
+printf 'Usage: %s [on|off|status]\n' "$0" >&2
+exit 64

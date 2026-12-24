@@ -36,9 +36,9 @@ Item {
         const json = JSON.stringify(values).replace(/'/g, "'\\''")
         settingsWriter.command = ["bash", "-lc",
             "python3 -c " + shQuote(
-                "import json\n" +
+                "import json, os\n" +
                 "d=json.loads('" + json + "')\n" +
-                "p='/home/curtiq/.config/hypr/hyprland/tuning.lua'\n" +
+                "p=os.path.expanduser('~/.config/hypr/hyprland/tuning.lua')\n" +
                 "out=['-- Runtime-tunable values edited by Graphite Command Center.', '-- Kept separate from the hand-written modules so UI changes never rewrite', '-- the structure or comments of the main configuration.', 'return {']\n" +
                 "order=['rounding','gaps_in','gaps_out','shadow','blur','blur_size','blur_passes','animation_speed','active_opacity','inactive_opacity']\n" +
                 "for k in order:\n" +
@@ -106,7 +106,7 @@ Item {
             "python3 -c " + shQuote(
                 "import json,re\n" +
                 "d=json.loads('" + payload + "')\n" +
-                "p='/home/curtiq/.config/hypr/hyprland/custom-binds.lua'\n" +
+                "p=os.path.expanduser('~/.config/hypr/hyprland/custom-binds.lua')\n" +
                 "text=open(p).read()\n" +
                 "m=re.search(r'-- BEGIN GRAPHITE CUSTOM BINDS\\n(.*?)-- END GRAPHITE CUSTOM BINDS',text,re.S)\n" +
                 "rows=[]\n" +
@@ -130,7 +130,7 @@ Item {
         id: settingsLoader
         command: ["bash", "-lc", "python3 -c " + shQuote(
             "import re,json\n" +
-            "s=open('/home/curtiq/.config/hypr/hyprland/tuning.lua').read()\n" +
+            "s=open(os.path.expanduser('~/.config/hypr/hyprland/tuning.lua')).read()\n" +
             "d={}\n" +
             "for key,val in re.findall(r'^\\s*(\\w+)\\s*=\\s*([^,]+),',s,re.M):\n" +
             " val=val.strip()\n" +
@@ -183,7 +183,7 @@ Item {
         id: bindsReader
         command: ["bash", "-lc", "python3 -c " + shQuote(
             "import re,json\n" +
-            "s=open('/home/curtiq/.config/hypr/hyprland/custom-binds.lua').read()\n" +
+            "s=open(os.path.expanduser('~/.config/hypr/hyprland/custom-binds.lua')).read()\n" +
             "m=re.search(r'-- BEGIN GRAPHITE CUSTOM BINDS\\n(.*?)-- END GRAPHITE CUSTOM BINDS',s,re.S)\n" +
             "rows=[]\n" +
             "if m and m.group(1).strip():\n" +

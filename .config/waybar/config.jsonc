@@ -22,7 +22,7 @@
 
     // Quick access to the Graphite Deck (QuickShell overlay).
     "custom/deck": {
-        "exec": "/home/curtiq/.config/waybar/scripts/deck-trigger",
+        "exec": "~/.config/waybar/scripts/deck-trigger",
         "interval": 3600,
         "format": "{}",
         "tooltip": false,

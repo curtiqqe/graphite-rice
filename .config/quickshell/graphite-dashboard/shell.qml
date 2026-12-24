@@ -80,7 +80,7 @@ PanelWindow {
     }
 
     function setGameMode(enabled) {
-        gameModeWriter.command = ["/home/curtiq/.local/bin/graphite-game-mode", enabled ? "on" : "off"]
+        gameModeWriter.command = ["bash", "-lc", "exec graphite-game-mode " + (enabled ? "on" : "off")]
         gameModeWriter.running = true
     }
 
@@ -237,7 +237,7 @@ PanelWindow {
 
     Process {
         id: gameStateProbe
-        command: ["/home/curtiq/.local/bin/graphite-game-mode", "status"]
+        command: ["bash", "-lc", "exec graphite-game-mode status"]
         running: true
         stdout: StdioCollector {
             waitForEnd: true

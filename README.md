@@ -17,7 +17,8 @@ This repo contains the visual/theming configuration ("оформление") for
 - **System visuals** — `fastfetch`, `btop` (themes), `cava`
 - **KDE integration** — `kdeglobals`
 - **Other** — `graphite-gaming` (MangoHud/gamemode presets)
-- **Wallpaper** — `.local/share/backgrounds/cyberpunk-graphite.jpg`
+- **Wallpaper & logos** — `.local/share/backgrounds/`, `.local/share/logos/`
+- **Helper scripts** — `.local/bin/` (`toggle-graphite-dashboard`, `graphite-game-mode`)
 
 ## Theme details
 
@@ -27,34 +28,45 @@ This repo contains the visual/theming configuration ("оформление") for
 - Font: `Inter 10.5`
 - Palette / accent: Graphite (cyan accent)
 
-## Install (manual)
+## Quick install
 
-> This is a personal config snapshot. Review files before copying — some paths/options are machine-specific.
+```sh
+git clone https://github.com/USER/graphite-rice.git
+cd graphite-rice
+./install.sh
+```
 
-1. Clone the repo:
-   ```sh
-   git clone https://github.com/<your-username>/graphite-rice.git
-   cd graphite-rice
-   ```
-2. Back up your current config, then copy what you need:
-   ```sh
-   cp -r .config/hypr ~/.config/
-   cp -r .config/quickshell ~/.config/
-   cp -r .config/waybar ~/.config/
-   # ...and any other pieces you want
-   ```
-3. Copy the wallpaper:
-   ```sh
-   mkdir -p ~/.local/share/backgrounds
-   cp .local/share/backgrounds/* ~/.local/share/backgrounds/
-   ```
-4. Install dependencies used by this rice (names may vary by distro), for example:
-   - `hyprland`, `hyprpaper`, `quickshell`, `waybar`, `dunst`, `fuzzel`
-   - `kitty` / `alacritty` / `foot`, `fish`, `fastfetch`, `btop`, `cava`
-   - `adw-gtk3`, `papirus-icon-theme`, `bibata-cursor-theme`, `inter-font`
+The installer will:
+- back up your existing configs to `~/.config/rice-backup-<timestamp>/`
+- copy the rice configs into `~/.config/`
+- install wallpapers/logos into `~/.local/share/`
+- install helper scripts into `~/.local/bin/`
+
+> Review the script before running it. It's a personal rice snapshot, so you may want to copy only selected parts.
+
+## Manual install
+
+Copy only what you need, for example:
+
+```sh
+cp -r .config/hypr ~/.config/
+cp -r .config/quickshell ~/.config/
+cp -r .config/waybar ~/.config/
+mkdir -p ~/.local/share/backgrounds && cp .local/share/backgrounds/* ~/.local/share/backgrounds/
+```
+
+## Dependencies (Arch/CachyOS)
+
+```sh
+sudo pacman -S hyprland hyprpaper quickshell waybar dunst fuzzel \
+  kitty alacritty foot fish fastfetch btop cava \
+  ttf-inter papirus-icon-theme adw-gtk-theme
+# AUR (cursor):
+# yay -S bibata-cursor-theme-bin
+```
 
 ## Notes
 
 - Quickshell configs are included (`graphite-dashboard`, `glass-dock`).
-- The wallpaper is referenced by `hypr/hyprpaper.conf` as `~/.local/share/backgrounds/cyberpunk-graphite.jpg`.
-- Adjust monitor/output-specific settings in Hyprland/Waybar to match your hardware.
+- After install, log out and back into Hyprland (or reload the config).
+- Adjust monitor/output-specific settings in Hyprland/Waybar for your hardware.
